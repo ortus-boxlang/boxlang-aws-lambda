@@ -159,9 +159,31 @@ jobs:
           SOURCE_DIR: "build/docs/javadoc"
           DEST_DIR: "boxlang-runtimes/${{ env.MODULE_ID }}/${{ env.VERSION }}"
 
+      # GitHub Packages never overwrites a released version, so a re-run of this
+      # workflow would fail with a 409. Skip the publish if the version is already there.
+      - name: Check if version exists in Github Packages
+        id: ghpackages
+        if: env.SNAPSHOT == 'false'
+        run: |
+          POM_URL="https://maven.pkg.github.com/${{ github.repository }}/io/boxlang/${{ github.event.repository.name }}/${VERSION}/${{ github.event.repository.name }}-${VERSION}.pom"
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' -u "${{ github.actor }}:${GITHUB_TOKEN}" "${POM_URL}")
+          echo "GitHub Packages returned ${STATUS} for ${POM_URL}"
+          # GitHub Packages answers 302 (redirect to a signed blob URL) for files that exist
+          if [ "${STATUS}" = "200" ] || [ "${STATUS}" = "302" ]; then
+            echo "::notice::Version ${VERSION} is already in GitHub Packages, skipping publish"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [ "${STATUS}" = "404" ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Unexpected status ${STATUS} checking GitHub Packages"
+            exit 1
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # Publish to Github Packages
       - name: Publish to Github Packages
-        if: env.SNAPSHOT == 'false'
+        if: env.SNAPSHOT == 'false' && steps.ghpackages.outputs.exists != 'true'
         run: |
           ./gradlew publish --no-daemon --no-parallel --info
         env:
