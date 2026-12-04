@@ -168,7 +168,8 @@ jobs:
           POM_URL="https://maven.pkg.github.com/${{ github.repository }}/io/boxlang/${{ github.event.repository.name }}/${VERSION}/${{ github.event.repository.name }}-${VERSION}.pom"
           STATUS=$(curl -s -o /dev/null -w '%{http_code}' -u "${{ github.actor }}:${GITHUB_TOKEN}" "${POM_URL}")
           echo "GitHub Packages returned ${STATUS} for ${POM_URL}"
-          if [ "${STATUS}" = "200" ]; then
+          # GitHub Packages answers 302 (redirect to a signed blob URL) for files that exist
+          if [ "${STATUS}" = "200" ] || [ "${STATUS}" = "302" ]; then
             echo "::notice::Version ${VERSION} is already in GitHub Packages, skipping publish"
             echo "exists=true" >> "$GITHUB_OUTPUT"
           elif [ "${STATUS}" = "404" ]; then
