@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.20.0] - 2026-12-04
 
+## [1.20.0] - 2026-12-04
+
 ## [1.19.0] - 2026-11-03
 
 ## [1.18.0] - 2026-10-02
@@ -122,7 +124,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * * *
 
 [unreleased]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.20.0...HEAD
-[1.20.0]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.19.0...v1.20.0
+[1.20.0]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.20.0...v1.20.0
 [1.19.0]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.17.6...v1.18.0
 [1.17.6]: https://github.com/ortus-boxlang/boxlang-aws-lambda/compare/v1.17.5...v1.17.6
